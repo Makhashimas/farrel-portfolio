@@ -138,6 +138,11 @@
 <!-- ============ STARFIELD BACKDROP ============ -->
 <div class="sky__grad" aria-hidden="true"></div>
 <canvas id="sky" class="sky" aria-hidden="true"></canvas>
+<!-- ASCII sky: the same plane as the city and the pylons, so the pieces sink
+     with the skyline and slip behind it. skyart.js fills this with the pieces
+     (galaxy, constellation, planet, black hole, aurora) and shows only the
+     ones standing in clear sky. -->
+<div class="skyart" aria-hidden="true"></div>
 <canvas id="horizon" class="horizon" aria-hidden="true"></canvas>
 <div class="sky__moonwrap">
   <div class="sky__sunrays" aria-hidden="true"></div>
@@ -928,5 +933,6 @@
 <script src="certs.js?v=2"></script>
 <script src="motion.js"></script>
 <script src="horizon.js"></script>
+<script src="skyart.js?v=1"></script>
 </body>
 </html>
