@@ -41,7 +41,6 @@
   var layer = document.querySelector(".skyart");
   if (!layer) return;
 
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var pieces = [];
   var BLOCKED = [];
   var built = false;
@@ -292,6 +291,4 @@
     boot();
   }
 
-  /* keep `reduce` referenced so the flag documents intent: nothing animates */
-  void reduce;
 })();
