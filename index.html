@@ -38,7 +38,7 @@
 
 <link rel="preload" href="assets/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=amp4">
+<link rel="stylesheet" href="style.css?v=amp7">
 
 <script type="application/ld+json">
 {
@@ -138,10 +138,8 @@
 <!-- ============ STARFIELD BACKDROP ============ -->
 <div class="sky__grad" aria-hidden="true"></div>
 <canvas id="sky" class="sky" aria-hidden="true"></canvas>
-<!-- ASCII sky: the same plane as the city and the pylons, so the pieces sink
-     with the skyline and slip behind it. skyart.js fills this with the pieces
-     (galaxy, constellation, planet, black hole, aurora) and shows only the
-     ones standing in clear sky. -->
+<!-- Halftone sky: six pieces from ascii-magic.com, one per scroll band,
+     pinned in document space behind every panel. Static, never faded. -->
 <div class="skyart" aria-hidden="true"></div>
 <canvas id="horizon" class="horizon" aria-hidden="true"></canvas>
 <div class="sky__moonwrap">
@@ -933,6 +931,6 @@
 <script src="certs.js?v=2"></script>
 <script src="motion.js"></script>
 <script src="horizon.js"></script>
-<script src="skyart.js?v=1"></script>
+<script src="skyart.js?v=27"></script>
 </body>
 </html>

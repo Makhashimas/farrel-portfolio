@@ -280,39 +280,40 @@ html.lenis body { height: auto; }
   pointer-events: none;
 }
 
-/* ---------- ASCII SKY: the city layer's sky, above the skyline ---------- */
-/* Sits on the same plane as the city and the pylons (same z-index, later in
-   the DOM than the gradient, earlier than the horizon), so the silhouette
-   paints over the art as it sinks. The pieces descend a little faster than
-   the skyline, so they slip behind it instead of hovering over it. */
+/* ---------- HALFTONE SKY: checkpoints pinned in the page ---------- */
+/* One piece per scroll band, from the top of the quest log to the end of the
+   page. They live in document space (absolute, not fixed) so they stay where
+   they are put and never fade in or out. z-index 0 keeps them on the sky's
+   plane: visible through the transparent sections, hidden behind the cards. */
 .skyart {
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
   z-index: 0;
   pointer-events: none;
   user-select: none;
 }
 .skyart__piece {
   position: absolute;
-  top: var(--y, 0px);
-  left: var(--x, 0%);
+  top: 0;
+  left: 0;
+  display: block;
   margin: 0;
-  font-family: "Cascadia Mono", "Consolas", ui-monospace, monospace;
-  /* 64 cells wide, and never wider than the screen */
-  font-size: min(var(--fs, 11px), 2.05vw);
-  line-height: 1.06;
-  letter-spacing: 0;
-  white-space: pre;
-  color: var(--c, var(--teal));
-  opacity: var(--o, .5);
-  text-shadow: 0 0 10px currentColor;
-  font-variant-ligatures: none;
-  -webkit-font-smoothing: none;
-  transition: opacity .5s steps(5);
+  opacity: .86;
+  image-rendering: auto;
+  /* soft vignette so a piece dissolves into the sky instead of ending on a
+     hard rectangle where a panel clips it */
+  -webkit-mask-image: radial-gradient(ellipse 84% 80% at 50% 50%, #000 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 80% at 50% 50%, #000 70%, transparent 100%);
 }
-html.world-live .skyart { will-change: transform; }
-@media (prefers-reduced-motion: reduce) {
-  .skyart__piece { transition: none; }
+/* the constellation is drawn as nodes and dotted links, so a tight vignette
+   would eat the outer stars and leave only an ambiguous smear */
+.skyart__piece[data-n="saptarishi"] {
+  opacity: 1;
+  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 78%, transparent 100%);
 }
 
 /* the moon is the theme switch, so it must accept clicks.

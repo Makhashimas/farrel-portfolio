@@ -1791,12 +1791,11 @@
      them is compositor work and touches no other node. */
   var skyEl = document.querySelector('.sky');
   var horEl = document.querySelector('.horizon');
-  var artEl = document.querySelector('.skyart');
   var fieldEl = document.querySelector('.field');
   var gradEl = document.querySelector('.sky__grad');
   var stageEl = document.querySelector('.hero__grid');
   var worldLastSky = null, worldLastHor = null, worldLastFld = null,
-      worldLastArt = null, worldLastDusk = null, worldLastOut = null;
+      worldLastDusk = null, worldLastOut = null;
 
   function worldFrame() {
     worldTick = false;
@@ -1816,13 +1815,8 @@
       worldLastHor = hor;
       if (horEl) horEl.style.transform = 'translate3d(0,' + hor + 'px,0)';
     }
-    /* the ASCII sky rides the city's plane, a touch faster so the pieces
-       actually travel as the camera rises */
-    var art = worldQ(y * 0.42);
-    if (art !== worldLastArt) {
-      worldLastArt = art;
-      if (artEl) artEl.style.transform = 'translate3d(0,' + art + 'px,0)';
-    }
+    /* the halftone pieces are checkpoints pinned in the page, not a parallax
+       plane: they must not move when the camera rises */
     var fld = worldQ(y * -0.07);
     if (fld !== worldLastFld) {
       worldLastFld = fld;
