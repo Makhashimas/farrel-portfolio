@@ -303,6 +303,15 @@
     var n = pieces.length, i;
     var blocked = obstacles();
     BLOCKED = blocked;
+    /* Every line of copy, so a piece can never be printed where words are. */
+    var textRects = [];
+    var tsel = "p,h1,h2,h3,h4,li,a,button,span,pre,code,label,th,td";
+    var tn = document.querySelectorAll(tsel);
+    for (i = 0; i < tn.length; i++) {
+      var tr = tn[i].getBoundingClientRect();
+      if (tr.width < 4 || tr.height < 4) continue;
+      textRects.push({ x: tr.left, y: tr.top + window.pageYOffset, w: tr.width, h: tr.height });
+    }
     var log = [];
 
     layer.style.height = "0px";
@@ -376,6 +385,17 @@
             cost = Math.abs(y - want) + (big - cell) * 900;
             if (!best || cost < best.cost) best = { cell: cell, x: Math.round(mxx), y: y, w: boxW, h: boxH, cost: cost, crop: sq };
           }
+        }
+      }
+
+      /* A piece is only art in the sky if nothing is written where it stands.
+         If the only free slot it found overlaps real content, stand down
+         rather than print under the copy. */
+      if (best && !best.crop) {
+        for (var bi = 0; bi < textRects.length; bi++) {
+          var bo = textRects[bi];
+          if (best.x < bo.x + bo.w && bo.x < best.x + best.w &&
+              best.y < bo.y + bo.h && bo.y < best.y + best.h) { best = null; break; }
         }
       }
 
