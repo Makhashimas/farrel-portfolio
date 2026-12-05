@@ -281,45 +281,6 @@ html.lenis body { height: auto; }
 }
 
 /* ---------- HALFTONE SKY: checkpoints pinned in the page ---------- */
-/* One piece per scroll band, from the top of the quest log to the end of the
-   page. They live in document space (absolute, not fixed) so they stay where
-   they are put and never fade in or out. z-index 3 keeps them on the sky's
-   plane, above the page but under the chrome; placement keeps them clear of
-   every card and every line of text. */
-.skyart {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 0;
-  /* above main (z-index 2): the sections are transparent, but their stacking
-     context still paints over a z-index 0 layer, which swallowed every piece.
-     Still far below the nav (60) and the overlays (120+). */
-  z-index: 3;
-  pointer-events: none;
-  user-select: none;
-}
-.skyart__piece {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: block;
-  margin: 0;
-  opacity: .86;
-  image-rendering: auto;
-  /* soft vignette so a piece dissolves into the sky instead of ending on a
-     hard rectangle where a panel clips it */
-  -webkit-mask-image: radial-gradient(ellipse 84% 80% at 50% 50%, #000 70%, transparent 100%);
-  mask-image: radial-gradient(ellipse 84% 80% at 50% 50%, #000 70%, transparent 100%);
-}
-/* the constellation is drawn as nodes and dotted links, so a tight vignette
-   would eat the outer stars and leave only an ambiguous smear */
-.skyart__piece[data-n="saptarishi"] {
-  opacity: 1;
-  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 78%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 78%, transparent 100%);
-}
-
 /* the moon is the theme switch, so it must accept clicks.
    the wrapper stays fixed in the top right corner; only the disc itself
    is clickable, so the sunrays never eat clicks meant for the page. */
